@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #080a10;
+  --color-bg-light: #f4f5f7;
+  --color-gold: #d4af37;
+  --color-gold-hover: #c5a059;
+  --color-ink: #111827;
+  --color-paper: #ffffff;
+
+  --color-iceland: #6b8ca8;
+  --color-patagonia: #c0735a;
+  --color-namibia: #c79862;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --ease-signature: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-emphasized: cubic-bezier(0.7, 0, 0.3, 1);
+
+  --breakpoint-lg: 1024px;
+}
+
+:root {
+  --color-page: var(--color-bg-dark);
+  color-scheme: dark;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: var(--color-page);
+  color: var(--color-paper);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 1.2s var(--ease-signature);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Lenis is mounted only on lg+ — отключаем browser smooth scroll, lenis сам управляет */
+html.lenis {
+  height: auto;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Hide native cursor when custom cursor active */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-feature-settings: "liga", "dlig";
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Виньетка по краям полотна */
+.vignette::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 40;
+}
+
+/* Стеклянная поверхность */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* H1 fluid */
+.h-display-xl {
+  font-size: clamp(2.75rem, 5vw + 1rem, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.h-display-lg {
+  font-size: clamp(2rem, 3.5vw + 1rem, 5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.h-display-md {
+  font-size: clamp(1.5rem, 2vw + 0.75rem, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Маска по буквам для Hero — каждая буква в span с translate3d */
+.letter-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.letter-mask > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  will-change: transform;
+}
+
+/* Marquee для футера */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2rem;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-on-hover:hover .marquee-track {
+  animation: marquee 6s linear infinite;
+}
+
+/* Storytelling: серый -> белый при подсветке */
+.story-word {
+  color: rgba(255, 255, 255, 0.18);
+  transition: color 0.5s var(--ease-signature);
+  will-change: color;
+}
+.story-word.is-lit {
+  color: rgba(255, 255, 255, 0.98);
+}
+
+/* Хелпер: скрыть скроллбар, но оставить функционал */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

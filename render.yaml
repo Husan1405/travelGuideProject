@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: terra-incognita
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+    headers:
+      # Долгий immutable-кеш для всех ассетов в /media (имена не меняются — это OK)
+      - path: /media/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Кеш статики Next.js — у файлов в _next/static уже есть хеши в имени
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # SPA fallback на случай прямого открытия несуществующего пути
+      - type: rewrite
+        source: /*
+        destination: /index.html
